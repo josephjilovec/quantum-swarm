@@ -299,7 +299,22 @@ Edit `config/agent_config.yaml` to customize:
 
 ## License
 
-MIT License
+**PROPRIETARY SOFTWARE - ALL RIGHTS RESERVED**
+
+Copyright (c) 2025 Joseph Jilovec. All Rights Reserved.
+
+This software is proprietary and confidential. No license is granted to use, copy, modify, or distribute this software without explicit written permission from the copyright owner.
+
+**RESTRICTIONS:**
+- Copying, reproduction, or duplication is prohibited
+- Modification or creation of derivative works is prohibited
+- Distribution or transfer to third parties is prohibited
+- Reverse engineering or decompiling is prohibited
+- Commercial use without permission is prohibited
+
+For licensing inquiries, please contact the repository owner.
+
+See [LICENSE](LICENSE) file for full terms and conditions.
 
 ## V3 Autonomous Operation
 
