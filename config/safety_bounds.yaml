@@ -1,0 +1,57 @@
+# Safety Bounds and Constraints for Self-Evolving System
+
+# Code Generation Safety
+code_generation:
+  max_code_length: 10000  # characters
+  max_file_size: 50000  # bytes
+  forbidden_patterns:
+    - "eval("
+    - "exec("
+    - "__import__"
+    - "os.system"
+    - "subprocess.call"
+    - "open("  # unless properly checked
+    - "file("
+  required_patterns:
+    - "type hints"
+    - "docstrings"
+    - "error handling"
+
+# Verification Safety
+verification:
+  must_pass_syntax: true
+  must_pass_types: true
+  must_pass_security: true
+  allow_warnings: true
+  max_complexity: 10
+  max_function_length: 100
+
+# Testing Safety
+testing:
+  min_test_coverage: 0.7
+  require_edge_cases: true
+  require_error_handling_tests: true
+  min_test_count: 3
+
+# Deployment Safety
+deployment:
+  require_verification_pass: true
+  require_tests_pass: true
+  require_improvement: true
+  min_improvement_ratio: 0.01
+  rollback_on_failure: true
+
+# System Safety
+system:
+  max_memory_usage_mb: 2048
+  max_cpu_usage_percent: 80
+  max_iterations_per_hour: 100
+  emergency_stop_on_critical_error: true
+
+# Quantum Optimization Safety
+quantum:
+  max_qubits: 16
+  max_circuit_depth: 100
+  timeout_seconds: 60
+
+

@@ -1,0 +1,54 @@
+# Safety Constraints for Code Generation and Verification
+
+# Code Structure Constraints
+structure:
+  max_file_size_kb: 50
+  max_lines_per_file: 1000
+  max_functions_per_file: 50
+  max_classes_per_file: 20
+
+# Complexity Constraints
+complexity:
+  max_cyclomatic_complexity: 10
+  max_nesting_depth: 4
+  max_function_length: 100
+  max_class_length: 500
+
+# Security Constraints
+security:
+  forbidden_functions:
+    - eval
+    - exec
+    - __import__
+    - compile
+  dangerous_modules:
+    - os.system
+    - subprocess.call
+    - pickle.loads
+  require_input_validation: true
+  require_output_sanitization: true
+
+# Performance Constraints
+performance:
+  max_execution_time_seconds: 60
+  max_memory_usage_mb: 512
+  require_async_for_io: false
+  prefer_generators: true
+
+# Testing Constraints
+testing:
+  min_test_coverage: 0.7
+  require_unit_tests: true
+  require_integration_tests: false
+  require_performance_tests: false
+  min_test_cases_per_function: 3
+
+# Documentation Constraints
+documentation:
+  require_module_docstring: true
+  require_class_docstring: true
+  require_function_docstring: true
+  require_type_hints: true
+  docstring_style: "google"  # google, numpy, sphinx
+
+

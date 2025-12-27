@@ -1,0 +1,37 @@
+{
+  "performance_weights": {
+    "execution_time": 0.7,
+    "memory_usage": 0.3,
+    "code_size": 0.0
+  },
+  "optimization_strategies": {
+    "loop_optimization": {
+      "enabled": true,
+      "prefer_comprehensions": true,
+      "vectorize_operations": true
+    },
+    "memory_optimization": {
+      "enabled": true,
+      "reduce_allocations": true,
+      "reuse_objects": true
+    },
+    "import_optimization": {
+      "enabled": true,
+      "remove_unused": true,
+      "consolidate_imports": true
+    }
+  },
+  "quantum_optimization": {
+    "enabled": true,
+    "num_qubits": 8,
+    "qaoa_layers": 2,
+    "shots": 1000
+  },
+  "thresholds": {
+    "min_improvement_ratio": 0.01,
+    "min_verification_pass_rate": 0.8,
+    "min_test_coverage": 0.7
+  }
+}
+
+

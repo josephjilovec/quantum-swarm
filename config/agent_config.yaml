@@ -1,0 +1,76 @@
+# Agent Configuration for Quantum-Orchestrated Self-Evolving Swarm System
+
+system:
+  name: "Quantum-Orchestrated Self-Evolving Swarm"
+  version: "3.0.0"  # V3: Total System Autonomy
+  log_level: "INFO"
+
+agents:
+  meta_controller:
+    enabled: true
+    iteration_delay: 30  # seconds between improvement cycles
+    max_concurrent_workflows: 3
+    metrics_checkpoint_interval: 10  # iterations
+    self_discovery: true  # V3: Enable self-discovery mode (system audits)
+    
+  generator:
+    enabled: true
+    model: "claude-sonnet-4-20250514"
+    max_tokens: 4000
+    temperature: 0.7
+    retry_attempts: 3
+    timeout: 60
+    
+  verifier:
+    enabled: true
+    strict_mode: false  # Set true for production
+    max_verification_time: 30
+    required_checks:
+      - syntax
+      - security
+    optional_checks:
+      - types
+      - formal_verification
+      - complexity_analysis
+    
+  optimizer:
+    enabled: true
+    optimization_passes:
+      - loop_optimization
+      - memory_optimization
+    min_improvement_threshold: 0.05  # 5% minimum improvement
+    
+  tester:
+    enabled: true
+    min_coverage: 80  # percent
+    test_timeout: 60
+    generate_tests: true
+  
+  installer:  # V3: Self-provisioning agent
+    enabled: true
+    check_interval: 60  # Check environment every 60 seconds
+    auto_install: true  # Automatically install missing dependencies
+
+quantum:
+  enabled: false  # Enable when ready
+  backend: "qasm_simulator"
+  num_qubits: 8
+  qaoa_layers: 3
+
+persistence:
+  enabled: true
+  save_interval: 300  # seconds
+  backup_count: 10
+  compression: false
+
+monitoring:
+  enabled: true
+  metrics_port: 9090
+  health_check_interval: 60
+  
+safety:
+  max_memory_mb: 4096
+  max_cpu_percent: 80
+  code_execution_timeout: 30
+  sandbox_enabled: false  # Enable for production
+
