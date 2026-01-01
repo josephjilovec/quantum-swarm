@@ -187,3 +187,8 @@ MAX_RETRIES=0                   # 0 = unlimited (perpetual mode)
 
 The system is now ready to run 24/7 with zero human intervention. Simply start it with `python main.py` and it will manage itself completely.
 
+
+
+
+
+

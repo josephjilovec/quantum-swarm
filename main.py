@@ -44,6 +44,9 @@ from core.llm_client import LLMClient, LLMProvider
 from core.memory import LessonsLearned
 from core.hardware_manager import HardwareManager
 
+# Import Martyrdom Protocol (Security Layer)
+from security.martyrdom_integration import MartyrdomSystem
+
 
 class SwarmSystem:
     """
@@ -127,6 +130,10 @@ class SwarmSystem:
         
         # Set LLM client for context pruning
         self.lessons_learned.llm_client = self.llm_client
+        
+        # Initialize Martyrdom Protocol (Security Layer)
+        logger.info("Initializing Martyrdom Protocol system...")
+        self.martyrdom_system = MartyrdomSystem(self.message_bus)
         
         logger.info("V3 components initialized successfully")
     
@@ -241,6 +248,9 @@ class SwarmSystem:
         
         # Initialize agents
         await self.initialize_agents()
+        
+        # Start Martyrdom Protocol system
+        await self.martyrdom_system.start()
         
         # Start all agents
         self.running = True
@@ -442,6 +452,9 @@ class SwarmSystem:
         
         # Wait for cancellation
         await asyncio.gather(*self.tasks, return_exceptions=True)
+        
+        # Shutdown Martyrdom Protocol system
+        await self.martyrdom_system.shutdown()
         
         # Save final state
         self.state_manager.save_state()

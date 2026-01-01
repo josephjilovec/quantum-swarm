@@ -29,6 +29,8 @@ class MessageType(Enum):
     INSTALLATION_RESPONSE = "install_resp"  # V3: Self-provisioning
     SYSTEM_AUDIT_REQUEST = "audit_req"  # V3: Self-discovery
     SYSTEM_AUDIT_RESPONSE = "audit_resp"  # V3: Self-discovery
+    THREAT_DETECTED = "threat_detected"  # Martyrdom Protocol
+    SECURITY_ALERT = "security_alert"  # Martyrdom Protocol
 
 
 class AgentRole(Enum):
