@@ -24,6 +24,9 @@ networkx>=3.1
 ast-comments>=1.1.0
 python-dotenv>=1.0.0
 
+# Security & Cryptography
+cryptography>=41.0.0
+
 # Optional: CUDA/GPU Support
 # torch>=2.0.0  # Uncomment if using CUDA-accelerated Ollama
 

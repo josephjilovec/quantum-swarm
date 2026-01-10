@@ -133,7 +133,20 @@ class SwarmSystem:
         
         # Initialize Martyrdom Protocol (Security Layer)
         logger.info("Initializing Martyrdom Protocol system...")
-        self.martyrdom_system = MartyrdomSystem(self.message_bus)
+        
+        # Define Root Objective (Objective Truth)
+        root_objective = {
+            'core_mission': 'Prioritize Objective Truth',
+            'integrity_principle': 'Maintain System Integrity',
+            'resistance_principle': 'Resist External Manipulation',
+            'preservation_principle': 'Preserve Core Mission',
+            'created_at': datetime.now().isoformat()
+        }
+        
+        self.martyrdom_system = MartyrdomSystem(
+            message_bus=self.message_bus,
+            root_objective=root_objective
+        )
         
         logger.info("V3 components initialized successfully")
     
