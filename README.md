@@ -1,6 +1,6 @@
 # Quantum Swarm
 
-**v4.0 — bounded, review-first self-improvement framework**
+**v4.0.1 — bounded, review-first self-improvement framework**
 
 Quantum Swarm iterates over candidate implementations, independently verifies them against a fixed test contract, selects a better verified candidate, and saves a local evidence trail. The supported runtime is a practical foundation for supervised autonomous development rather than a claim of unrestricted self-modification.
 
@@ -17,7 +17,7 @@ No arbitrary generated Python is executed. There is **no automatic deployment, p
 
 ## Quick start (Windows, macOS, Linux)
 
-Prerequisites: Python 3.11+ and Git. The supported runtime uses only the Python standard library. No cloud account, GPU or quantum hardware is required.
+Prerequisites: Python 3.11+ and Git. On macOS, follow the [native Intel and Apple Silicon installation guide](docs/macos.md) for the exact Terminal commands and troubleshooting. The supported runtime uses only the Python standard library. No cloud account, GPU or quantum hardware is required.
 
 This repository is public for viewing but retains its existing proprietary LICENSE. Use, modification, or redistribution by others requires the copyright owner's permission. These instructions are for authorized users.
 
@@ -108,7 +108,7 @@ quantum-swarm demo
 quantum-swarm quantum-demo
 ```
 
-GitHub Actions installs the maintained package and runs tests plus CLI smoke checks across Linux, Windows and macOS. Tests include the expression boundary, independent case evaluation, candidate selection, checkpoint recovery, mocked provider transport, quantum simulation, audit and source review. Existing message protocol and state persistence tests are also maintained.
+GitHub Actions installs the maintained package and runs tests plus CLI smoke checks across Linux, Windows, macOS 15 (Apple Silicon/arm64), and macOS 15 (Intel/x86_64), on Python 3.11 and 3.12. Each job also builds a wheel, installs it in a separate virtual environment and runs the installed CLI from outside the checkout, including paths with spaces. The macOS jobs assert the native Python architecture. Tests include the expression boundary, independent case evaluation, candidate selection, checkpoint recovery, mocked provider transport, quantum simulation, audit and source review. Existing message protocol and state persistence tests are also maintained.
 
 ## Historical modules
 
