@@ -10,6 +10,8 @@ import json
 import asyncio
 from datetime import datetime
 import uuid
+from copy import deepcopy
+from itertools import count
 
 
 class MessageType(Enum):
@@ -101,47 +103,52 @@ class AgentState:
 
 
 class MessageBus:
-    """Central message routing system"""
-    def __init__(self):
-        self.queues: Dict[AgentRole, asyncio.Queue] = {}
+    """Bounded priority routing with stable order and independent history copies."""
+    def __init__(self, max_pending: int = 1000, max_history: int = 10000):
+        if max_pending < 1 or max_history < 1:
+            raise ValueError("Queue and history limits must be positive")
+        self.queues: Dict[AgentRole, asyncio.PriorityQueue] = {}
         self.history: List[Message] = []
-        self.max_history: int = 10000
+        self.max_history = max_history
+        self.max_pending = max_pending
+        self._sequence = count()
         self._lock = asyncio.Lock()
-        
+
+    def _queue(self, role: AgentRole) -> asyncio.PriorityQueue:
+        if role not in self.queues:
+            self.queues[role] = asyncio.PriorityQueue(maxsize=self.max_pending)
+        return self.queues[role]
+
     async def send(self, message: Message):
-        """Send a message to the specified recipient"""
+        """Enqueue a message or raise QueueFull (do not silently drop messages)."""
+        if type(message.priority) is not int or not 1 <= message.priority <= 10:
+            raise ValueError("Priority must be an integer from 1 to 10")
+        queued = deepcopy(message)
         async with self._lock:
-            self.history.append(message)
-            # Keep history size manageable
+            self._queue(message.recipient).put_nowait((-message.priority, next(self._sequence), queued))
+            self.history.append(deepcopy(queued))
             if len(self.history) > self.max_history:
                 self.history = self.history[-self.max_history:]
-        
-        if message.recipient not in self.queues:
-            self.queues[message.recipient] = asyncio.Queue()
-        
-        await self.queues[message.recipient].put(message)
-    
+
     async def receive(self, agent_role: AgentRole, timeout: Optional[float] = None) -> Optional[Message]:
-        """Receive a message for the specified agent role"""
-        if agent_role not in self.queues:
-            self.queues[agent_role] = asyncio.Queue()
-        
+        """Receive the highest-priority pending message, FIFO for ties."""
+        queue = self._queue(agent_role)
         try:
-            if timeout:
-                return await asyncio.wait_for(self.queues[agent_role].get(), timeout=timeout)
+            if timeout is None:
+                item = await queue.get()
+            elif timeout <= 0:
+                item = queue.get_nowait()
             else:
-                return await self.queues[agent_role].get()
-        except asyncio.TimeoutError:
+                item = await asyncio.wait_for(queue.get(), timeout=timeout)
+            queue.task_done()
+            return item[2]
+        except (asyncio.TimeoutError, asyncio.QueueEmpty):
             return None
-    
+
     def get_history(self, agent_role: Optional[AgentRole] = None) -> List[Message]:
-        """Get message history, optionally filtered by agent role"""
-        if agent_role:
-            return [msg for msg in self.history if msg.recipient == agent_role or msg.sender == agent_role]
-        return self.history.copy()
-    
+        messages = self.history if agent_role is None else [
+            msg for msg in self.history if msg.recipient == agent_role or msg.sender == agent_role]
+        return deepcopy(messages)
+
     def generate_correlation_id(self) -> str:
-        """Generate a unique correlation ID for tracking request-response chains"""
         return str(uuid.uuid4())
-
-

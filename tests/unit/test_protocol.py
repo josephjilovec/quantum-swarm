@@ -96,3 +96,23 @@ async def test_message_bus_history():
     assert history[0].correlation_id == 'test-123'
 
 
+
+@pytest.mark.asyncio
+async def test_priority_queue_cap_and_history_snapshot():
+    import asyncio
+    bus = MessageBus(max_pending=2, max_history=2)
+    def make(priority):
+        return Message(AgentRole.META_CONTROLLER, AgentRole.GENERATOR,
+                       MessageType.CODE_GENERATION_REQUEST, {"value":1}, "now", str(priority), priority)
+    low, high = make(1), make(10)
+    await bus.send(low)
+    await bus.send(high)
+    low.payload["value"] = 99
+    with pytest.raises(asyncio.QueueFull):
+        await bus.send(make(5))
+    assert (await bus.receive(AgentRole.GENERATOR, timeout=0)).priority == 10
+    assert (await bus.receive(AgentRole.GENERATOR, timeout=0)).payload["value"] == 1
+    assert await bus.receive(AgentRole.GENERATOR, timeout=0) is None
+    history = bus.get_history()
+    history[0].payload["value"] = 50
+    assert bus.get_history()[0].payload["value"] == 1

@@ -201,95 +201,13 @@ class TesterAgent:
         await self.bus.send(response)
     
     async def execute_in_sandbox(self, code: str) -> Dict[str, Any]:
-        """
-        Execute code in isolated sandbox directory.
-        
-        Process:
-        1. Create isolated temp directory
-        2. Write code to file
-        3. Run with subprocess and timeout
-        4. Capture stdout/stderr
-        5. Clean up temp directory
-        
-        Args:
-            code: Python code to execute
-            
-        Returns:
-            Dictionary with execution results
-        """
-        sandbox_dir = None
-        
-        try:
-            # Create isolated sandbox directory
-            sandbox_dir = tempfile.mkdtemp(prefix='swarm_sandbox_')
-            sandbox_path = Path(sandbox_dir)
-            
-            # Write code to file
-            code_file = sandbox_path / 'code.py'
-            with open(code_file, 'w', encoding='utf-8') as f:
-                f.write(code)
-            
-            logger.debug(f"Executing code in sandbox: {sandbox_dir}")
-            
-            # Execute with timeout
-            start_time = datetime.now()
-            
-            try:
-                result = subprocess.run(
-                    ['python', str(code_file)],
-                    cwd=sandbox_dir,
-                    capture_output=True,
-                    text=True,
-                    timeout=self.test_timeout,
-                    env={**os.environ, 'PYTHONPATH': sandbox_dir}  # Isolated Python path
-                )
-                
-                execution_time = (datetime.now() - start_time).total_seconds()
-                
-                return {
-                    'success': True,
-                    'returncode': result.returncode,
-                    'stdout': result.stdout,
-                    'stderr': result.stderr,
-                    'execution_time': execution_time,
-                    'timeout': False
-                }
-                
-            except subprocess.TimeoutExpired:
-                execution_time = (datetime.now() - start_time).total_seconds()
-                logger.warning(f"Code execution timed out after {self.test_timeout}s")
-                
-                return {
-                    'success': False,
-                    'returncode': -1,
-                    'stdout': '',
-                    'stderr': f'Execution timed out after {self.test_timeout} seconds',
-                    'execution_time': execution_time,
-                    'timeout': True
-                }
-            
-            except Exception as e:
-                execution_time = (datetime.now() - start_time).total_seconds()
-                logger.error(f"Code execution failed: {e}")
-                
-                return {
-                    'success': False,
-                    'returncode': -1,
-                    'stdout': '',
-                    'stderr': str(e),
-                    'execution_time': execution_time,
-                    'timeout': False
-                }
-        
-        finally:
-            # Clean up sandbox directory
-            if sandbox_dir and os.path.exists(sandbox_dir):
-                try:
-                    shutil.rmtree(sandbox_dir)
-                    logger.debug(f"Cleaned up sandbox: {sandbox_dir}")
-                except Exception as e:
-                    logger.warning(f"Failed to clean up sandbox {sandbox_dir}: {e}")
-    
+        """Retired host subprocess executor; a temporary directory is not isolation."""
+        return {
+            "success": False, "returncode": -1, "stdout": "",
+            "stderr": "Legacy arbitrary-code execution is disabled. Use the v4 constrained expression workflow or review-source.",
+            "execution_time": 0.0, "timeout": False,
+        }
+
     async def idle_tasks(self):
         """Tasks to do when no messages"""
         pass

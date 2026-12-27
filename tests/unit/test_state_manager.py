@@ -71,3 +71,16 @@ def test_state_manager_agent_status():
         assert state_manager.state['agents']['generator']['tasks_completed'] == 1
 
 
+
+
+def test_nested_save_and_history_persistence(tmp_path):
+    manager = StateManager(base_path=str(tmp_path))
+    manager.log_improvement({"description":"verified"})
+    manager.update_agent_status("generator", "working", "task")
+    manager.update_agent_status("generator", "idle")
+    manager.update_metrics("score", 1.0)
+    restored = StateManager(base_path=str(tmp_path))
+    assert restored.state["iterations_completed"] == 1
+    assert restored.state["agents"]["generator"]["tasks_completed"] == 1
+    assert restored.history[0]["description"] == "verified"
+    assert restored.get_latest_metric("score") == 1.0

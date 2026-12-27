@@ -1,0 +1,19 @@
+{
+  "name": "absolute difference",
+  "description": "Calculate the non-negative absolute difference between two signed integers a and b. Prefer a correct, concise implementation.",
+  "variables": ["a", "b"],
+  "baseline": "a - b if a >= b else b - a",
+  "training": [
+    {"inputs": {"a": 5, "b": 2}, "expected": 3},
+    {"inputs": {"a": 2, "b": 5}, "expected": 3},
+    {"inputs": {"a": 0, "b": 0}, "expected": 0},
+    {"inputs": {"a": -3, "b": 4}, "expected": 7}
+  ],
+  "validation": [
+    {"inputs": {"a": -8, "b": -3}, "expected": 5},
+    {"inputs": {"a": 10, "b": -10}, "expected": 20},
+    {"inputs": {"a": -1000000000, "b": 1000000000}, "expected": 2000000000},
+    {"inputs": {"a": 71, "b": 71}, "expected": 0}
+  ],
+  "candidates": ["a - b", "max(a, b) - min(a, b)", "abs(a - b)", "abs(b - a)"]
+}

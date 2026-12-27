@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantum-swarm"
+version = "4.0.0"
+description = "Bounded, review-first candidate improvement toolkit"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2"]
+
+[project.scripts]
+quantum-swarm = "quantum_swarm.cli:main"
+
+[tool.setuptools]
+packages = ["quantum_swarm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
