@@ -1,349 +1,121 @@
-# Quantum-Orchestrated Self-Evolving Swarm System
+# Quantum Swarm
 
-A recursive self-improvement framework where AI agents generate, verify, optimize, and deploy code with **ZERO human intervention**.
+**v4.0 — bounded, review-first self-improvement framework**
 
-**Version 3.0** - Total System Autonomy: Perpetual Loop, Self-Healing, Self-Provisioning, Hardware Watchdog, and Self-Discovery.
+Quantum Swarm iterates over candidate implementations, independently verifies them against a fixed test contract, selects a better verified candidate, and saves a local evidence trail. The supported runtime is a practical foundation for supervised autonomous development rather than a claim of unrestricted self-modification.
 
-## Vision
+| Stage | Role |
+| --- | --- |
+| Coordinator | Owns finite iteration/time/stall budgets and durable checkpoints |
+| Generator | Scripted offline candidates or explicitly selected Groq/Ollama model |
+| Verifier | Parses a constrained integer/boolean expression language |
+| Tester | Checks expected outcomes against training and held-out validation cases |
+| Optimizer | Accepts only fully passing candidates that improve deterministic AST complexity, or correct a failing baseline |
+| Evidence | Writes a JSON report and a non-executable candidate text file for review |
 
-This system implements a multi-agent autonomous development environment where specialized AI agents collaborate to continuously improve the system itself. The architecture combines:
+No arbitrary generated Python is executed. There is **no automatic deployment, package installation, privilege escalation, background persistence, replication, deception, or source-tree self-modification**. This design prioritizes trustworthy progress and the operator's control.
 
-- **Multi-Agent Architecture**: Specialized agents for generation, verification, optimization, testing, and self-provisioning
-- **Perpetual Loop (Daemon Mode)**: Runs 24/7 with automatic crash recovery and restart
-- **Self-Healing**: Global try-except blocks log crashes to `failure_log.json` and automatically restart
-- **Self-Provisioning**: InstallerAgent automatically installs missing dependencies (pip, ollama models)
-- **Self-Discovery Mode**: System audits itself for code smells, bottlenecks, and documentation gaps
-- **Hardware Watchdog**: Monitors CPU/GPU temperatures and enforces automatic cooldowns
-- **Multi-LLM Support**: Groq (fast cloud) and Ollama (local processing) with automatic rate-limit switching
-- **Real Static Analysis**: Ruff, Mypy, and Pylint for actual code verification (no mocks)
-- **Sandboxed Execution**: Isolated code testing with timeout protection
-- **Advanced Lessons Learned**: Success Memory (Gold Standards) + Context Pruning (LLM summarization)
-- **Quantum-Inspired Optimization**: QAOA (Quantum Approximate Optimization Algorithm) for finding optimal code structures
-- **Hardware Detection**: Automatic CUDA/GPU detection for accelerated processing
+## Quick start (Windows, macOS, Linux)
 
-## Architecture Overview
+Prerequisites: Python 3.11+ and Git. The supported runtime uses only the Python standard library. No cloud account, GPU or quantum hardware is required.
 
-```
-quantum-swarm/
-├── core/                    # Core system components
-│   ├── llm_client.py        # Multi-LLM client (Groq/Ollama) with auto-switching
-│   ├── memory.py            # V3: Lessons learned + Success Memory + Context Pruning
-│   └── hardware_manager.py  # V3: CUDA/GPU detection + Temperature Watchdog
-├── agents/                  # Autonomous agent implementations
-│   ├── meta_agent.py        # V3: Master orchestrator + Self-Discovery mode
-│   ├── generator_agent.py # Code generation (uses LLMClient)
-│   ├── verifier_agent.py    # Static analysis (Ruff/Mypy/Pylint)
-│   ├── optimizer_agent.py   # Performance optimization
-│   ├── tester_agent.py      # Sandboxed code execution
-│   └── installer_agent.py   # V3: Self-provisioning (pip install, ollama pull)
-├── quantum/                 # Quantum optimization algorithms
-│   ├── qaoa_optimizer.py    # QAOA implementation
-│   └── circuit_builder.py   # Quantum circuit construction
-├── memory/                  # State persistence and history
-│   ├── state_manager.py     # System state management
-│   └── failure_log.json     # Lessons learned storage
-├── verification/            # Formal verification layer
-├── tests/                   # Comprehensive test suite
-├── docs/                    # System documentation
-└── config/                  # Configuration files
-    └── agent_config.yaml    # Agent configuration
+This repository is public for viewing but retains its existing proprietary LICENSE. Use, modification, or redistribution by others requires the copyright owner's permission. These instructions are for authorized users.
+
+```sh
+git clone https://github.com/josephjilovec/quantum-swarm.git
+cd quantum-swarm
+python -m venv .venv
 ```
 
-## Key Components
+Activate the virtual environment: Windows PowerShell `.venv\Scripts\Activate.ps1`; macOS/Linux `source .venv/bin/activate`. From the repository directory:
 
-### Agents
-
-1. **Meta-Controller Agent**: V3: Master orchestrator with Self-Discovery mode that performs system audits (code smells, bottlenecks, documentation gaps) when no specific task is assigned
-2. **Generator Agent**: Uses multi-LLM client (Groq/Ollama) to generate new code based on specifications, with lessons learned context injection and Gold Standard patterns
-3. **Verifier Agent**: Real static analysis using Ruff (syntax/style), Mypy (type checking), and Pylint (logic errors) - no mocks
-4. **Optimizer Agent**: Applies quantum-inspired optimization to improve performance (MVP: mock implementation)
-5. **Tester Agent**: Sandboxed code execution in isolated temporary directories with timeout protection and telemetry capture
-6. **Installer Agent** (V3): Self-provisioning agent that automatically installs missing dependencies (pip packages, ollama models) and checks environment
-
-### V3 Enhancements (Total System Autonomy)
-
-#### Perpetual Loop (Daemon Mode)
-- **24/7 Operation**: System runs indefinitely until manually stopped
-- **Self-Healing**: Global try-except blocks catch all crashes, log to `failure_log.json`, and automatically restart
-- **Crash Recovery**: Up to 100 automatic restarts with exponential backoff
-- **Task Auto-Restart**: Individual agent tasks are automatically restarted if they crash
-
-#### Self-Discovery Mode
-- **System Audits**: Automatically performs comprehensive system audits when no specific task is assigned
-- **Code Smell Detection**: Uses Ruff to find code quality issues
-- **Performance Bottleneck Detection**: Analyzes agent task times and memory usage
-- **Documentation Gap Detection**: Checks for missing docstrings and documentation
-
-#### Self-Provisioning (InstallerAgent)
-- **Automatic Dependency Installation**: Installs missing Python packages via pip
-- **Ollama Model Management**: Automatically pulls missing Ollama models
-- **Environment Checks**: Periodically verifies all required tools (ruff, mypy, pylint) are in PATH
-- **Auto-Fix**: Fixes environment issues without human intervention
-
-#### Hardware Watchdog
-- **Temperature Monitoring**: Checks CPU and GPU temperatures every 30 seconds
-- **Auto-Cooling**: Automatically injects sleep periods when temperatures exceed thresholds
-- **Critical Protection**: Forces 60-second cooldown if temperatures reach critical levels
-- **Resource Management**: Prevents hardware damage from overheating
-
-#### Advanced Lessons Learned
-- **Success Memory**: Records successful code patterns as "Gold Standards" for reuse
-- **Context Pruning**: Uses LLM to summarize 10 old failures into 1 permanent lesson (saves tokens)
-- **Pattern Reuse**: Generator automatically uses Gold Standard patterns when available
-- **Permanent Lessons**: Summarized wisdom persists across sessions
-
-### V2 Enhancements
-
-#### Multi-LLM Protocol
-- **Primary Provider (Groq)**: Fast cloud-based responses using Llama 3.1 70B or Mixtral models
-- **Secondary Provider (Ollama)**: Local processing with Qwen 2.5 7B/8B for heavy thinking or offline use
-- **Automatic Switching**: Based on `PROVIDER` environment variable or availability
-- **OpenAI-Compatible**: Uses standard OpenAI client interface for compatibility
-
-#### Anti-Hallucination Verifier
-- **Real Static Analysis**: No mock implementations - actual tool execution
-- **Ruff**: Fastest syntax and style checking
-- **Mypy**: Type safety validation
-- **Pylint**: Logic error detection (optional)
-- **Trust Exit Codes**: Verification based on actual tool results, not LLM opinions
-- **Detailed Error Reporting**: Line numbers and error descriptions captured
-
-#### Sandboxed Tester
-- **Isolated Execution**: Code runs in temporary directories that are automatically cleaned up
-- **Timeout Protection**: Prevents infinite loops (default: 30 seconds)
-- **Full Telemetry**: Captures stdout, stderr, and exit codes
-- **Safe Execution**: No risk to host system
-
-#### Lessons Learned Memory Loop
-- **Failure Tracking**: Records code, error messages, attempt numbers, and component names
-- **Context Injection**: Automatically prepends failure context to generation prompts
-- **Prevents Repetition**: Tracks last 3 failures per component to avoid repeating mistakes
-- **Persistent Storage**: Failure log saved to `memory/failure_log.json`
-
-#### Hardware Detection
-- **CUDA Detection**: Automatically detects NVIDIA GPU availability
-- **GPU Acceleration**: Configures Ollama for GPU acceleration if CUDA available
-- **Future-Proofing**: Prepared for quantum simulator integration (CUDA-Q)
-
-### Communication Protocol
-
-All agents communicate through a centralized `MessageBus` using structured messages with:
-- Type-safe message types
-- Correlation IDs for request tracking
-- Priority queues for critical operations
-- Full message history for debugging
-
-### State Management
-
-The system maintains persistent state including:
-- Current system metrics
-- Improvement history
-- Agent status
-- Active workflows
-- Failure logs (lessons learned)
-
-## Quick Start
-
-### 1. Clone and Setup
-
-```bash
-cd C:\Users\realj\Desktop\quantum-swarm
+```sh
+python -m pip install -e .
+quantum-swarm demo
+quantum-swarm quantum-demo
 ```
 
-### 2. Create Environment File
+Alternatively, without installing the package, run `python -m quantum_swarm demo` or `python main.py demo` from the repository root.
 
-Create a `.env` file in the project root:
+The demo uses a real evaluator and a deterministic scripted candidate list (not an AI model). The baseline calculates absolute difference; an incorrect candidate fails, and the optimizer selects `abs(a - b)` as a simpler fully verified proposal. Inspect `runs/<run-id>/report.json` and `candidate.txt`. Each run has its own directory. The quantum demo is a real two-qubit, one-layer QAOA statevector calculation on the CPU for a toy Max-Cut problem; it is educational, not hardware execution, an improvement metric, or evidence of quantum advantage.
 
-```bash
-# LLM Provider Configuration
-PROVIDER=groq
+## Run your own task
 
-# Groq API Configuration (Primary - Fast Cloud)
-GROQ_API_KEY=your_groq_api_key_here
+Start with [examples/absolute-difference.json](examples/absolute-difference.json):
 
-# Ollama Configuration (Secondary - Local)
-OLLAMA_BASE_URL=http://localhost:11434/v1
-OLLAMA_MODEL=qwen2.5:7b
-
-# System Configuration
-MAX_RETRIES=5
-LOG_LEVEL=INFO
+```sh
+quantum-swarm run examples/absolute-difference.json --iterations 5 --seconds 60
 ```
 
-### 3. Install Dependencies
+Task fields:
+- `name`, `description`: short task name and specification.
+- `variables`: one to eight distinct, non-reserved identifiers.
+- `baseline`: existing single expression.
+- `training`, `validation`: each contains 1–200 cases of `{"inputs": {...}, "expected": ...}`. All input combinations must be distinct across both sets. Expected outputs are integers or booleans. Test edge cases, negative inputs and failure modes.
+- `candidates`: up to 20 proposed expressions for scripted mode.
 
-```bash
-pip install -r requirements.txt
+Supported syntax: bounded integers and booleans, input variables, `+ - * // %`, comparisons, `and/or/not`, conditional expressions, `abs`, `min`, and `max`. Inputs are bounded to absolute value 1 billion; intermediates and results to 1 trillion. A candidate may have at most 512 characters, 64 expression nodes, and depth 12. No imports, attributes, indexing, loops, strings, file operations, or arbitrary function calls. Arithmetic requires integer values; conditions require booleans. A division-by-zero or out-of-bounds result fails verification on that test case.
+
+The optimizer minimizes expression-node count among candidates that pass **every** case, including held-out cases; it does not claim lower wall-clock latency or formal equivalence. A test failure never becomes a deployable result. Held-out values are not included in model prompts or failure details. Results depend on the quality of your independent tests.
+
+### Optional AI generation
+
+Explicitly choose a provider and a model ID that you have access to. No automatic fallback sends local data to a cloud provider.
+
+**Ollama (local):** install Ollama from https://ollama.com/, manually obtain a model, and start its server on loopback port 11434. Use your installed model ID:
+
+```sh
+ollama list
+quantum-swarm run examples/absolute-difference.json --provider ollama --model YOUR_LOCAL_MODEL
 ```
 
-**Required static analysis tools:**
-```bash
-pip install ruff mypy pylint
+**Groq (cloud):** set your own `GROQ_API_KEY` as an environment variable (do not commit keys); select an available model in your Groq account. PowerShell: `$env:GROQ_API_KEY = "YOUR_KEY"`; bash: `export GROQ_API_KEY="YOUR_KEY"`.
+
+```sh
+quantum-swarm run examples/absolute-difference.json --provider groq --model YOUR_GROQ_MODEL
 ```
 
-### 4. (Optional) Setup Ollama
+Groq mode sends only the task description, variables, baseline, public training cases and recent training feedback to the fixed provider endpoint. Do not place secrets or confidential data in those fields. Provider errors are reported rather than faked. No provider credentials are needed or read in scripted mode. Provider requests are bounded to a 30-second socket timeout, a 64 KiB response and 300 output tokens; the run time budget is checked between requests (not a hard network deadline). Live provider account/model availability is not part of offline tests.
 
-If you want to use Ollama for local processing:
+### Recovery and verification
 
-```bash
-# Install Ollama from https://ollama.ai
-# Then pull the model:
-ollama pull qwen2.5:7b
+`--iterations` allows 1–20 attempts; `--seconds` allows 1–300 seconds; `--stall-limit` allows 1–20 consecutive non-improving attempts. Defaults: 5, 60 and 5. Press Ctrl+C to stop, without automatic restart. Checkpoints are atomically replaced after each completed attempt.
+
+Resume on the identical task using a prior report:
+
+```sh
+quantum-swarm run examples/absolute-difference.json --resume runs/RUN_ID/report.json
 ```
 
-### 5. Run the System
+The previous selected candidate is re-verified; a new run directory is created. A scripted run resumes at its next candidate position. Provider runs begin a new bounded sequence; they do not replay private held-out results or previous provider context. The report's SHA-256 binds it to the identical task, but is not a digital signature. Reports and proposed expressions are evidence for manual review, not installation instructions or execution authority.
 
-```bash
-python main.py
+## Inspect actual code
+
+```sh
+quantum-swarm audit .
+quantum-swarm review-source path/to/original.py path/to/proposed.py
 ```
 
-## Self-Improvement Process
+Audit is a read-only static scan for syntax issues, long functions, bare exception handlers and missing module docstrings. It does not import source files. Source review checks two explicitly supplied UTF-8 Python files (up to 64 KiB each), produces a report and a neutral-path unified diff, and never executes or applies the proposed code. Syntax validity is not an assurance of safety or correctness; a real application needs independently reviewed tests in an isolated environment.
 
-The system operates in continuous improvement cycles:
+## Developer checks
 
-1. **Analyze**: Meta-Controller identifies bottlenecks using system metrics
-2. **Propose**: Generate detailed improvement specification (with failure context if retrying)
-3. **Generate**: Generator Agent creates new code using Groq or Ollama
-4. **Verify**: Verifier Agent runs real static analysis (Ruff, Mypy, Pylint)
-5. **Optimize**: Optimizer Agent improves performance (MVP: mock)
-6. **Test**: Tester Agent executes code in isolated sandbox
-7. **Deploy**: If all checks pass, deploy the improvement
-8. **Learn**: Record failures in lessons learned log
-9. **Measure**: Update metrics and repeat
+```sh
+python -m pip install -e ".[test]"
+python -m pytest
+python validate_system.py
+quantum-swarm demo
+quantum-swarm quantum-demo
+```
 
-### Retry Logic
+GitHub Actions installs the maintained package and runs tests plus CLI smoke checks across Linux, Windows and macOS. Tests include the expression boundary, independent case evaluation, candidate selection, checkpoint recovery, mocked provider transport, quantum simulation, audit and source review. Existing message protocol and state persistence tests are also maintained.
 
-- **MAX_RETRIES**: Kill-switch prevents infinite loops (default: 5)
-- **Failure Context**: Previous failures are injected into generation prompts
-- **Exponential Backoff**: API calls use exponential backoff for rate limiting
+## Historical modules
 
-## Safety Features
+The older `agents/`, `core/`, `security/`, `quantum/`, `verification/` and v3 documents are retained for historical context. They are **not loaded by the v4 CLI or packaged into the maintained install** (except the historical protocol and state persistence are exercised by repository tests). The v3 configuration files are not used. The old host subprocess executor is disabled: a temporary directory and timeout alone are not a sandbox. Historical Qiskit APIs, self-provisioning, daemon recovery, formal verification and cloud orchestration are not validated. The default entry point no longer activates untrusted execution or security prototypes.
 
-- **Real Static Analysis**: Ruff, Mypy, and Pylint (no mocks)
-- **Sandboxed Execution**: Isolated code testing with automatic cleanup
-- **Security Scanning**: Pattern detection for dangerous code
-- **Type Checking**: Mypy type validation
-- **Timeout Protection**: Prevents infinite loops and hangs
-- **State Persistence**: Crash recovery with saved state
-- **Failure Memory**: Lessons learned prevent repeating mistakes
-- **Resource Limits**: CPU and memory constraints (configurable)
-
-## Configuration
-
-### Environment Variables
-
-- `PROVIDER`: LLM provider (`groq` or `ollama`)
-- `GROQ_API_KEY`: Groq API key for cloud processing
-- `OLLAMA_BASE_URL`: Ollama server URL (default: `http://localhost:11434/v1`)
-- `MAX_RETRIES`: Maximum retry attempts before stopping (default: 5)
-
-### Agent Configuration
-
-Edit `config/agent_config.yaml` to customize:
-- Agent enable/disable
-- Model selection
-- Timeout values
-- Static analysis tools
-- Safety limits
-
-## Documentation
-
-- `docs/ARCHITECTURE.md`: Detailed system architecture
-- `docs/AGENT_PROTOCOLS.md`: Agent communication protocols
-- `docs/EVOLUTION_LOG.md`: Historical improvement log
-- `V2_ENHANCEMENTS.md`: Complete V2 feature list
-- `SETUP_V2.md`: Detailed setup instructions
-
-## V3 vs V2 vs V1 Comparison
-
-| Feature | V1 (MVP) | V2 (Enhanced) | V3 (Total Autonomy) |
-|---------|----------|---------------|---------------------|
-| LLM Provider | Claude only | Groq + Ollama | Groq + Ollama + Auto-switching |
-| Verification | Mock | Real (Ruff/Mypy/Pylint) | Real (Ruff/Mypy/Pylint) |
-| Testing | Mock | Sandboxed execution | Sandboxed execution |
-| Failure Memory | None | Lessons Learned | Success Memory + Context Pruning |
-| Hardware Detection | None | CUDA/GPU detection | CUDA/GPU + Temperature Watchdog |
-| Self-Healing | None | Basic retry | Perpetual loop + Auto-restart |
-| Self-Provisioning | None | None | InstallerAgent (auto-install) |
-| Self-Discovery | None | None | System audits (code smells, bottlenecks) |
-| Operation Mode | Manual | Manual | 24/7 Daemon (perpetual) |
-| Cost | Paid API | Free tier (Groq) | Free tier (Groq) |
-| Error Context | None | Failure context | Failure + Success context |
-
-## Troubleshooting
-
-### "GROQ_API_KEY not found"
-- Ensure `.env` file exists in project root
-- Check that `GROQ_API_KEY` is set correctly
-
-### "Ruff/Mypy not found"
-- Install: `pip install ruff mypy`
-- Or disable in `config/agent_config.yaml`
-
-### "Ollama connection failed"
-- Ensure Ollama is running: `ollama serve`
-- Check `OLLAMA_BASE_URL` in `.env`
-
-### "CUDA not detected"
-- Normal if no NVIDIA GPU
-- System will use CPU (works but slower)
-
-## Future Enhancements
-
-- [ ] Real quantum hardware integration (CUDA-Q)
-- [ ] Advanced pattern recognition
-- [ ] Meta-learning layer
-- [ ] Semantic code understanding
-- [ ] Production hardening (advanced sandboxing, resource limits)
-- [ ] Real optimizer implementation (beyond MVP mock)
+The current scope is deliberately narrow: safe numerical/boolean code proposals, transparent source review, and validation evidence. It is not an unrestricted autonomous software engineer.
 
 ## License
 
-**PROPRIETARY SOFTWARE - ALL RIGHTS RESERVED**
-
-Copyright (c) 2025 Joseph Jilovec. All Rights Reserved.
-
-This software is proprietary and confidential. No license is granted to use, copy, modify, or distribute this software without explicit written permission from the copyright owner.
-
-**RESTRICTIONS:**
-- Copying, reproduction, or duplication is prohibited
-- Modification or creation of derivative works is prohibited
-- Distribution or transfer to third parties is prohibited
-- Reverse engineering or decompiling is prohibited
-- Commercial use without permission is prohibited
-
-For licensing inquiries, please contact the repository owner.
-
-See [LICENSE](LICENSE) file for full terms and conditions.
-
-## V3 Autonomous Operation
-
-The system is now designed to run **24/7 with zero human intervention**:
-
-1. **Start Once**: Run `python main.py` and the system will:
-   - Initialize all agents
-   - Check and install missing dependencies
-   - Begin perpetual self-improvement loop
-   - Automatically recover from crashes
-   - Monitor hardware temperatures
-   - Perform system audits when idle
-
-2. **Self-Management**: The system will:
-   - Install missing packages automatically
-   - Pull missing Ollama models
-   - Restart crashed agents
-   - Cool down if hardware overheats
-   - Audit itself for improvements
-   - Learn from both failures and successes
-
-3. **Stop Safely**: Press Ctrl+C for graceful shutdown:
-   - All state is saved
-   - Failure logs are persisted
-   - Success patterns are stored
-   - System can resume from saved state
-
----
-
-**Status**: ✅ **V3.0 COMPLETE** - Total System Autonomy achieved. System can run 24/7 with zero human intervention.
-
-
+See [LICENSE](LICENSE). No license change was made in v4.

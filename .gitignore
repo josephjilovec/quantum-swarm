@@ -76,3 +76,6 @@ Thumbs.db
 secrets.yaml
 
 
+
+# Verified candidate run reports
+runs/

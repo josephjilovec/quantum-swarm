@@ -1,3 +1,5 @@
+> Historical v3 design notes. Not the maintained runtime or a verification report. See the current [README](https://github.com/josephjilovec/quantum-swarm#readme) for supported commands and limitations.
+
 # Agent Communication Protocols
 
 ## Overview

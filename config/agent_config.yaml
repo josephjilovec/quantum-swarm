@@ -1,3 +1,4 @@
+# Historical v3 configuration; not read by the maintained v4 CLI.
 # Agent Configuration for Quantum-Orchestrated Self-Evolving Swarm System
 
 system:
@@ -11,7 +12,7 @@ agents:
     iteration_delay: 30  # seconds between improvement cycles
     max_concurrent_workflows: 3
     metrics_checkpoint_interval: 10  # iterations
-    self_discovery: true  # V3: Enable self-discovery mode (system audits)
+    self_discovery: false  # V3: Enable self-discovery mode (system audits)
     
   generator:
     enabled: true
@@ -46,10 +47,10 @@ agents:
     test_timeout: 60
     generate_tests: true
   
-  installer:  # V3: Self-provisioning agent
-    enabled: true
+  installer:  # Historical prototype (not loaded by v4)
+    enabled: false
     check_interval: 60  # Check environment every 60 seconds
-    auto_install: true  # Automatically install missing dependencies
+    auto_install: false  # Automatically install missing dependencies
 
 quantum:
   enabled: false  # Enable when ready
@@ -72,5 +73,5 @@ safety:
   max_memory_mb: 4096
   max_cpu_percent: 80
   code_execution_timeout: 30
-  sandbox_enabled: false  # Enable for production
+  sandbox_enabled: false  # Historical flag (not actual isolation)
 

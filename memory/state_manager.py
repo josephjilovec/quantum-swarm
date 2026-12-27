@@ -9,6 +9,8 @@ from datetime import datetime
 from typing import Dict, List, Any, Optional
 import threading
 import shutil
+import os
+import tempfile
 
 
 class StateManager:
@@ -27,7 +29,7 @@ class StateManager:
         self.backup_path = self.base_path / "backups"
         self.backup_path.mkdir(exist_ok=True)
         
-        self.lock = threading.Lock()
+        self.lock = threading.RLock()
         
         self.state = self.load_state()
         self.history = self.load_history()
@@ -68,7 +70,7 @@ class StateManager:
             try:
                 # Create backup
                 if self.state_path.exists():
-                    backup_file = self.backup_path / f"state_backup_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+                    backup_file = self.backup_path / f"state_backup_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}.json"
                     shutil.copy2(self.state_path, backup_file)
                     # Keep only last 10 backups
                     backups = sorted(self.backup_path.glob("state_backup_*.json"))
@@ -79,18 +81,7 @@ class StateManager:
                 # Update timestamp
                 self.state['last_update'] = datetime.now().isoformat()
                 
-                # Write to temp file first
-                temp_path = self.state_path.with_suffix('.tmp')
-                with open(temp_path, 'w') as f:
-                    json.dump(self.state, f, indent=2)
-                
-                # Atomic rename (works on Unix, on Windows we'll use replace)
-                try:
-                    temp_path.replace(self.state_path)
-                except OSError:
-                    # Windows doesn't support atomic replace if file exists
-                    self.state_path.unlink()
-                    temp_path.replace(self.state_path)
+                self._atomic_json(self.state_path, self.state)
             except Exception as e:
                 print(f"Error saving state: {e}")
                 raise
@@ -165,10 +156,10 @@ class StateManager:
         """Save improvement history"""
         with self.lock:
             try:
-                with open(self.history_path, 'w') as f:
-                    json.dump(self.history, f, indent=2)
+                self._atomic_json(self.history_path, self.history)
             except Exception as e:
                 print(f"Error saving history: {e}")
+                raise
     
     def load_metrics(self) -> Dict[str, List[Dict]]:
         """Load metrics"""
@@ -184,9 +175,22 @@ class StateManager:
         """Save metrics"""
         with self.lock:
             try:
-                with open(self.metrics_path, 'w') as f:
-                    json.dump(self.metrics, f, indent=2)
+                self._atomic_json(self.metrics_path, self.metrics)
             except Exception as e:
                 print(f"Error saving metrics: {e}")
+                raise
 
 
+
+
+    @staticmethod
+    def _atomic_json(path: Path, payload):
+        fd, name = tempfile.mkstemp(prefix=".state-", dir=path.parent)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                json.dump(payload, handle, indent=2)
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(name, path)
+        finally:
+            Path(name).unlink(missing_ok=True)
