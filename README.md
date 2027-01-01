@@ -119,3 +119,35 @@ The current scope is deliberately narrow: safe numerical/boolean code proposals,
 ## License
 
 See [LICENSE](LICENSE). No license change was made in v4.
+
+### Reproducible held-out verification benchmark
+
+```sh
+python -m quantum_swarm.benchmark --seed 20270101
+```
+
+The synthetic benchmark exercises the actual bounded evaluator and scripted
+candidate selection for two scalar arithmetic tasks. Each task has four
+training inputs and 64 distinct held-out inputs, including signed/boundary
+examples. Expected values are calculated independently by trusted Python
+arithmetic. The first candidate for each task intentionally fits all training
+cases but fails some held-out cases.
+
+At seed 20270101 the local results were:
+
+| Task | Overfitted candidate train | Overfitted candidate held-out | Selected proposal held-out | Baseline → selected node count |
+| --- | ---: | ---: | ---: | ---: |
+| Absolute difference | 4/4 | 36/64 | 64/64 | 10 → 4 |
+| Nonnegative clamp | 4/4 | 29/64 | 64/64 | 6 → 3 |
+
+The report contains task fingerprints, selected expression, node counts,
+and aggregate pass counts. It omits held-out values, run UUIDs, timestamps and
+local paths for reproducible comparison, validates that the saved evidence
+matches the coordinator's return value, and confirms no deployment occurred.
+
+This is a finite synthetic check of the hold-out gate and ranking invariant,
+not mathematical proof of equivalence, a general-purpose code benchmark,
+an AI-model evaluation, a latency claim or evidence of quantum advantage.
+The benchmark uses only the offline scripted provider and review-only
+expression interpreter; no external account, generated source execution,
+hardware, or deployment occurs.
